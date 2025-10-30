@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional trading platform for forex, crypto, stocks, and commodities">
+    <title>TradingHub - Professional Trading Platform</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- ApexCharts Library for Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-chart-line"></i> TradingHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#markets">Markets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#signals">Signals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">Education</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Trade Smarter, Not Harder</h1>
+                    <p class="hero-subtitle">Professional trading platform with real-time market data, advanced charts, and expert signals</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg me-3">Get Started</button>
+                        <button class="btn btn-outline-light btn-lg">Learn More</button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div id="heroChart" class="hero-chart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Overview Section -->
+    <section id="markets" class="market-section">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Market Overview</h2>
+            
+            <!-- Market Tabs -->
+            <ul class="nav nav-pills market-tabs justify-content-center mb-4" id="marketTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="forex-tab" data-bs-toggle="pill" data-bs-target="#forex" type="button">
+                        <i class="fas fa-dollar-sign"></i> Forex
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="crypto-tab" data-bs-toggle="pill" data-bs-target="#crypto" type="button">
+                        <i class="fab fa-bitcoin"></i> Crypto
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="stocks-tab" data-bs-toggle="pill" data-bs-target="#stocks" type="button">
+                        <i class="fas fa-chart-bar"></i> Stocks
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="commodities-tab" data-bs-toggle="pill" data-bs-target="#commodities" type="button">
+                        <i class="fas fa-oil-can"></i> Commodities
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="etf-tab" data-bs-toggle="pill" data-bs-target="#etf" type="button">
+                        <i class="fas fa-layer-group"></i> ETF
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="bonds-tab" data-bs-toggle="pill" data-bs-target="#bonds" type="button">
+                        <i class="fas fa-landmark"></i> Bonds
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="marketTabContent">
+                <!-- Forex Tab -->
+                <div class="tab-pane fade show active" id="forex" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h4>EUR/USD - Real-Time Chart</h4>
+                                    <div class="chart-controls">
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1H">1H</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="4H">4H</button>
+                                        <button class="btn btn-sm btn-outline-light active" data-timeframe="1D">1D</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1W">1W</button>
+                                    </div>
+                                </div>
+                                <div id="forexChart"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="market-stats">
+                                <h5>Forex Pairs</h5>
+                                <div class="stat-item">
+                                    <span>EUR/USD</span>
+                                    <span class="text-success">1.0842 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>GBP/USD</span>
+                                    <span class="text-success">1.2654 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>USD/JPY</span>
+                                    <span class="text-danger">149.82 <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>AUD/USD</span>
+                                    <span class="text-success">0.6587 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <!-- Placeholder for future API integration -->
+                                <!-- TODO: Replace static data with real-time API data -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crypto Tab -->
+                <div class="tab-pane fade" id="crypto" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h4>BTC/USD - Real-Time Chart</h4>
+                                    <div class="chart-controls">
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1H">1H</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="4H">4H</button>
+                                        <button class="btn btn-sm btn-outline-light active" data-timeframe="1D">1D</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1W">1W</button>
+                                    </div>
+                                </div>
+                                <div id="cryptoChart"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="market-stats">
+                                <h5>Top Cryptocurrencies</h5>
+                                <div class="stat-item">
+                                    <span>Bitcoin (BTC)</span>
+                                    <span class="text-success">$43,250 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Ethereum (ETH)</span>
+                                    <span class="text-success">$2,280 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Ripple (XRP)</span>
+                                    <span class="text-danger">$0.62 <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Cardano (ADA)</span>
+                                    <span class="text-success">$0.48 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <!-- Placeholder for future API integration -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stocks Tab -->
+                <div class="tab-pane fade" id="stocks" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h4>S&P 500 - Real-Time Chart</h4>
+                                    <div class="chart-controls">
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1H">1H</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="4H">4H</button>
+                                        <button class="btn btn-sm btn-outline-light active" data-timeframe="1D">1D</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1W">1W</button>
+                                    </div>
+                                </div>
+                                <div id="stockChart"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="market-stats">
+                                <h5>Major Indices</h5>
+                                <div class="stat-item">
+                                    <span>S&P 500</span>
+                                    <span class="text-success">4,567.18 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Dow Jones</span>
+                                    <span class="text-success">35,430.42 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>NASDAQ</span>
+                                    <span class="text-danger">14,258.49 <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>FTSE 100</span>
+                                    <span class="text-success">7,523.89 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commodities Tab -->
+                <div class="tab-pane fade" id="commodities" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h4>Gold (XAU/USD) - Real-Time Chart</h4>
+                                    <div class="chart-controls">
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1H">1H</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="4H">4H</button>
+                                        <button class="btn btn-sm btn-outline-light active" data-timeframe="1D">1D</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1W">1W</button>
+                                    </div>
+                                </div>
+                                <div id="commodityChart"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="market-stats">
+                                <h5>Commodities</h5>
+                                <div class="stat-item">
+                                    <span>Gold</span>
+                                    <span class="text-success">$2,042.50 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Silver</span>
+                                    <span class="text-success">$24.18 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Crude Oil</span>
+                                    <span class="text-danger">$78.42 <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Natural Gas</span>
+                                    <span class="text-danger">$2.87 <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETF Tab -->
+                <div class="tab-pane fade" id="etf" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h4>SPY - Real-Time Chart</h4>
+                                    <div class="chart-controls">
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1H">1H</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="4H">4H</button>
+                                        <button class="btn btn-sm btn-outline-light active" data-timeframe="1D">1D</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1W">1W</button>
+                                    </div>
+                                </div>
+                                <div id="etfChart"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="market-stats">
+                                <h5>Popular ETFs</h5>
+                                <div class="stat-item">
+                                    <span>SPY (S&P 500)</span>
+                                    <span class="text-success">$456.78 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>QQQ (NASDAQ)</span>
+                                    <span class="text-success">$387.92 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>IWM (Russell 2000)</span>
+                                    <span class="text-danger">$184.65 <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>GLD (Gold)</span>
+                                    <span class="text-success">$189.23 <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bonds Tab -->
+                <div class="tab-pane fade" id="bonds" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h4>US 10-Year Treasury - Real-Time Chart</h4>
+                                    <div class="chart-controls">
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1H">1H</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="4H">4H</button>
+                                        <button class="btn btn-sm btn-outline-light active" data-timeframe="1D">1D</button>
+                                        <button class="btn btn-sm btn-outline-light" data-timeframe="1W">1W</button>
+                                    </div>
+                                </div>
+                                <div id="bondChart"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="market-stats">
+                                <h5>Treasury Yields</h5>
+                                <div class="stat-item">
+                                    <span>US 2-Year</span>
+                                    <span class="text-danger">4.52% <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>US 10-Year</span>
+                                    <span class="text-danger">4.28% <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>US 30-Year</span>
+                                    <span class="text-danger">4.42% <i class="fas fa-arrow-down"></i></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>UK 10-Year</span>
+                                    <span class="text-success">4.15% <i class="fas fa-arrow-up"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trading Signals Section -->
+    <section id="signals" class="signals-section">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Expert Trading Signals</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="signal-card buy-signal">
+                        <div class="signal-header">
+                            <span class="signal-badge">BUY</span>
+                            <h5>EUR/USD</h5>
+                        </div>
+                        <div class="signal-body">
+                            <div class="signal-detail">
+                                <span>Entry:</span>
+                                <span class="fw-bold">1.0840</span>
+                            </div>
+                            <div class="signal-detail">
+                                <span>Stop Loss:</span>
+                                <span>1.0800</span>
+                            </div>
+                            <div class="signal-detail">
+                                <span>Take Profit:</span>
+                                <span>1.0920</span>
+                            </div>
+                            <div class="signal-time">
+                                <i class="far fa-clock"></i> 2 hours ago
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="signal-card sell-signal">
+                        <div class="signal-header">
+                            <span class="signal-badge">SELL</span>
+                            <h5>BTC/USD</h5>
+                        </div>
+                        <div class="signal-body">
+                            <div class="signal-detail">
+                                <span>Entry:</span>
+                                <span class="fw-bold">$43,200</span>
+                            </div>
+                            <div class="signal-detail">
+                                <span>Stop Loss:</span>
+                                <span>$44,000</span>
+                            </div>
+                            <div class="signal-detail">
+                                <span>Take Profit:</span>
+                                <span>$41,500</span>
+                            </div>
+                            <div class="signal-time">
+                                <i class="far fa-clock"></i> 4 hours ago
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="signal-card buy-signal">
+                        <div class="signal-header">
+                            <span class="signal-badge">BUY</span>
+                            <h5>GOLD</h5>
+                        </div>
+                        <div class="signal-body">
+                            <div class="signal-detail">
+                                <span>Entry:</span>
+                                <span class="fw-bold">$2,040</span>
+                            </div>
+                            <div class="signal-detail">
+                                <span>Stop Loss:</span>
+                                <span>$2,020</span>
+                            </div>
+                            <div class="signal-detail">
+                                <span>Take Profit:</span>
+                                <span>$2,080</span>
+                            </div>
+                            <div class="signal-time">
+                                <i class="far fa-clock"></i> 6 hours ago
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="signal-card buy-signal">
+                        <div class="signal-header">
+                            <span class="signal-badge">BUY</span>
+                            <h5>S&P 500</h5>
+                        </div>
+                        <div class="signal-body">
+                            <div class="signal-detail">
+                                <span>Entry:</span>
+                                <span class="fw-bold">4,565</span>
+                            </div>
+                            <div class="signal-detail">
+                                <span>Stop Loss:</span>
+                                <span>4,540</span>
+                            </div>
+                            <div class="signal-detail">
+                                <span>Take Profit:</span>
+                                <span>4,620</span>
+                            </div>
+                            <div class="signal-time">
+                                <i class="far fa-clock"></i> 1 day ago
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Placeholder comment for future enhancements -->
+            <!-- TODO: Integrate real-time signal API for automated trading signals -->
+            <!-- TODO: Add user authentication for personalized signals -->
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education-section">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Trading Education</h2>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="education-card">
+                        <div class="education-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>Beginner's Guide</h4>
+                        <p>Learn the fundamentals of trading, from basic concepts to your first trade.</p>
+                        <ul class="education-list">
+                            <li><i class="fas fa-check-circle"></i> Understanding Markets</li>
+                            <li><i class="fas fa-check-circle"></i> Trading Basics</li>
+                            <li><i class="fas fa-check-circle"></i> Risk Management</li>
+                            <li><i class="fas fa-check-circle"></i> Chart Reading</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100">Start Learning</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="education-card">
+                        <div class="education-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Technical Analysis</h4>
+                        <p>Master technical indicators, chart patterns, and trading strategies.</p>
+                        <ul class="education-list">
+                            <li><i class="fas fa-check-circle"></i> Candlestick Patterns</li>
+                            <li><i class="fas fa-check-circle"></i> Support & Resistance</li>
+                            <li><i class="fas fa-check-circle"></i> Trading Indicators</li>
+                            <li><i class="fas fa-check-circle"></i> Trend Analysis</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100">Learn More</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="education-card">
+                        <div class="education-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Advanced Strategies</h4>
+                        <p>Explore advanced trading techniques and portfolio management strategies.</p>
+                        <ul class="education-list">
+                            <li><i class="fas fa-check-circle"></i> Options Trading</li>
+                            <li><i class="fas fa-check-circle"></i> Day Trading</li>
+                            <li><i class="fas fa-check-circle"></i> Swing Trading</li>
+                            <li><i class="fas fa-check-circle"></i> Portfolio Diversification</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100">Master Skills</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Placeholder for future video tutorials and webinars -->
+            <!-- TODO: Add video tutorial section -->
+            <!-- TODO: Integrate live webinar functionality -->
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="features-section">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Why Choose TradingHub?</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h5>Real-Time Data</h5>
+                        <p>Get instant access to live market data and charts updated in real-time.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>Secure Trading</h5>
+                        <p>Your data and transactions are protected with bank-level security.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h5>Mobile Friendly</h5>
+                        <p>Trade on the go with our fully responsive mobile-optimized platform.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5>24/7 Support</h5>
+                        <p>Our expert support team is available around the clock to assist you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-chart-line"></i> TradingHub</h5>
+                    <p>Your trusted partner for professional trading and investment solutions.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Markets</h6>
+                    <ul class="footer-links">
+                        <li><a href="#forex">Forex</a></li>
+                        <li><a href="#crypto">Cryptocurrency</a></li>
+                        <li><a href="#stocks">Stocks</a></li>
+                        <li><a href="#commodities">Commodities</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Resources</h6>
+                    <ul class="footer-links">
+                        <li><a href="#signals">Trading Signals</a></li>
+                        <li><a href="#education">Education</a></li>
+                        <li><a href="#">Market Analysis</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Company</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Legal</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">&copy; 2025 TradingHub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="disclaimer">Trading involves risk. Past performance is not indicative of future results.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
